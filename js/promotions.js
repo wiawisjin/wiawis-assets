@@ -943,18 +943,19 @@ const WIAWIS_PROMOS = {
  * ============================================ */
 const WIAWIS_CATEGORIES = {
 
-  /* ------ WIAWIS CUSTOM COLOR WEEKS (커스텀 컬러) ------ */
-  "custom": {
-    title: "WIAWIS CUSTOM COLOR WEEKS",
-    sub: "커스텀 컬러 최대 130만원 혜택",
-    promos: ["custom"]
-  },
 
   /* ------ SUPER AERO FESTA ------ */
   "superaero": {
     title: "SUPER AERO FESTA",
     sub: "에어로 로드의 정점, 와스(WAWS) 2 시리즈. 지금 단 한 번의 조건.",
     promos: ["superaero"]
+  },
+
+    /* ------ WIAWIS CUSTOM COLOR WEEKS (커스텀 컬러) ------ */
+  "custom": {
+    title: "WIAWIS CUSTOM COLOR WEEKS",
+    sub: "커스텀 컬러 최대 130만원 혜택",
+    promos: ["custom"]
   },
   
   /* ------ WIAWIS SUPER PRIME DEAL (SRAM RIVAL D1) ------ */
