@@ -118,7 +118,7 @@ const WIAWIS_PROMOS = {
             <span class="wiawis-promo-notice-title">기타 안내</span>
             <ul class="wiawis-promo-list">
               <li>프로모션 진행 중인 모델도 동일하게 적용됩니다</li>
-              <li>트랙·BMX 및 프레임셋 구매는 대상에서 제외됩니다</li>
+              <li>트랙·BMX 구매는 대상에서 제외됩니다</li>
               <li>재도장 시 일반 컬러에서 UD 마감으로는 변경 불가합니다</li>
               <li>싯포스트·핸들바 컬러 커스텀은 개별 10만원이 추가됩니다</li>
              <li>컬러 선택에는 제한이 없으나, 제작이 어려운 경우 사전문의 바랍니다</li> 
