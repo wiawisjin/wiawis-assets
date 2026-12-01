@@ -61,7 +61,7 @@ const WIAWIS_PROMOS = {
       <div class="wiawis-promo-item">
 
         <div class="wiawis-promo-image">
-          <img src="[정비사진_업로드_URL]" alt="WINTER BIKE CHECK 위아위스 카본 로드바이크 겨울 정비 지원 이벤트" style="object-position: 30% 40%;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <img src="https://wiawis.com/upload/editor/202612335160446hvppkvn9C7.jpg" alt="WINTER BIKE CHECK 위아위스 카본 로드바이크 겨울 정비 지원 이벤트" style="object-position: 30% 40%;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
           <div class="wiawis-promo-placeholder">
             <img src="https://wiawis.com/upload/editor/202512344152326xiqlB4h2ov.png" alt="WIAWIS">
             <span>PROMOTION</span>
