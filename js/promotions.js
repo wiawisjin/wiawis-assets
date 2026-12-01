@@ -46,6 +46,184 @@ const WIAWIS_PROMOS = {
 
 
   /* ==========================================
+   * WINTER BIKE CHECK (겨울 정비 지원 이벤트)
+   * 사용: <div id="promo-winter"></div>
+   * 기간: 2026-12-01 ~ 2027-01-31
+   * - 정비 패키지 25만원 중 15만원 위아위스 지원 → 고객 부담 10만원
+   * - 대상 대리점: 지정 대리점 47곳 (지역별 접기)
+   * - 이미지: 정비 사진을 홈페이지에 업로드한 뒤 src 교체 (현재는 placeholder로 표시됨)
+   * ========================================== */
+  "winter": {
+    startDate: "2026-12-01",
+    endDate: "2027-01-31",
+    category: "winter",
+    html: `
+      <div class="wiawis-promo-item">
+
+        <div class="wiawis-promo-image">
+          <img src="[정비사진_업로드_URL]" alt="WINTER BIKE CHECK 위아위스 카본 로드바이크 겨울 정비 지원 이벤트" style="object-position: 30% 40%;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="wiawis-promo-placeholder">
+            <img src="https://wiawis.com/upload/editor/202512344152326xiqlB4h2ov.png" alt="WIAWIS">
+            <span>PROMOTION</span>
+          </div>
+        </div>
+
+        <div class="wiawis-promo-content">
+          <span class="wiawis-promo-title">WINTER BIKE CHECK</span>
+          <span class="wiawis-promo-desc">겨울 정비 지원 이벤트<br><span class="text-red"><b>정비 비용 15만원 위아위스 지원</b></span></span>
+          <span class="wiawis-promo-period">기간: 12월 1일 ~ 1월 31일</span>
+
+          <span class="wiawis-promo-desc">정비 비용을 위아위스에서 지원합니다.</span>
+
+          <span class="wiawis-promo-section">대상</span>
+          <ul class="wiawis-promo-list">
+            <li>위아위스 모든 자전거 (1대당 1회)</li>
+          </ul>
+
+          <span class="wiawis-promo-section">정비처</span>
+          <ul class="wiawis-promo-list">
+            <li>지정 위아위스 대리점 (아래 대상 대리점 참고)</li>
+          </ul>
+
+          <span class="wiawis-promo-section">위아위스 정비 패키지 구성</span>
+          <ul class="wiawis-promo-list">
+            <li>완성차 분해, 프레임 세척, 구동계 세척, 재조립 (기본 정비 포함)</li>
+          </ul>
+
+          <span class="wiawis-promo-section">정비 비용</span>
+          <ul class="wiawis-promo-list">
+            <li>위아위스 정비 패키지 250,000원</li>
+            <li>위아위스 지원금 150,000원</li>
+            <li>소비자 부담금 <b class="text-red">100,000원</b></li>
+            <li class="wiawis-promo-small">* 부품 교체 비용 별도</li>
+          </ul>
+
+          <div class="wiawis-promo-notice">
+            <span class="wiawis-promo-notice-title">이용 안내 및 유의사항</span>
+            <ul class="wiawis-promo-list">
+              <li>본 이벤트는 위아위스 자전거 고객을 대상으로 하는 한시적 정비 비용 지원 이벤트입니다.</li>
+              <li>위아위스 정비 패키지는 본 이벤트를 위해 구성된 별도의 정비 프로그램입니다.</li>
+              <li>정비 지원금은 현금으로 지급되거나 환급되지 않습니다.</li>
+              <li>이벤트 기간 내 자전거 1대당 1회 지원됩니다.</li>
+              <li>일반 분해 정비 및 오버홀 서비스와 정비 범위가 다를 수 있습니다.</li>
+              <li>자전거의 모델, 사양 및 상태에 따라 세부 정비 범위가 달라질 수 있습니다.</li>
+              <li>패키지에 포함되지 않은 추가 정비 및 부품 교체 비용은 별도입니다.</li>
+              <li>패키지 외 추가 정비 비용은 대리점의 정비 기준에 따릅니다.</li>
+              <li>대리점별 정비 일정에 따라 사전 예약이 필요할 수 있습니다.</li>
+              <li>세부 정비 내용 및 추가 비용은 정비 전 대리점과 상담 바랍니다.</li>
+            </ul>
+          </div>
+
+          <span class="wiawis-promo-section">대상 대리점</span>
+
+          <div class="wiawis-region-tabs">
+            <input type="radio" name="wiawis-winter-region" id="wwr-0" checked><label for="wwr-0">서울</label>
+            <input type="radio" name="wiawis-winter-region" id="wwr-1"><label for="wwr-1">경기/인천</label>
+            <input type="radio" name="wiawis-winter-region" id="wwr-2"><label for="wwr-2">강원</label>
+            <input type="radio" name="wiawis-winter-region" id="wwr-3"><label for="wwr-3">충청</label>
+            <input type="radio" name="wiawis-winter-region" id="wwr-4"><label for="wwr-4">대구/경북</label>
+            <input type="radio" name="wiawis-winter-region" id="wwr-5"><label for="wwr-5">부산/울산/경남</label>
+            <input type="radio" name="wiawis-winter-region" id="wwr-6"><label for="wwr-6">전라/광주</label>
+            <div class="wiawis-region-panel wwr-p0">
+              <table class="wiawis-dealer-table">
+                <tbody>
+                <tr><td>위아위스 올림픽공원점</td><td>강동구 강동대로 177</td><td><a href="tel:07078025252">070-7802-5252</a></td></tr>
+                <tr><td>바이크랜드</td><td>중랑구 동일로 717</td><td><a href="tel:050714145501">0507-1414-5501</a></td></tr>
+                <tr><td>자전거연구소 천호</td><td>강동구 천중로 9</td><td><a href="tel:024771279">02-477-1279</a></td></tr>
+                <tr><td>자타자</td><td>구로구 구로동로22길 78-2</td><td><a href="tel:050713188034">0507-1318-8034</a></td></tr>
+                <tr><td>어반바이크</td><td>양천구 오목로52길 6</td><td><a href="tel:01063618073">010-6361-8073</a></td></tr>
+                <tr><td>바이클로반포</td><td>서초구 반포대로 316</td><td><a href="tel:050713572121">0507-1357-2121</a></td></tr>
+                <tr><td>원사이클</td><td>서초구 방배중앙로 204</td><td><a href="tel:028512813">02-851-2813</a></td></tr>
+                <tr><td>바이클로송파</td><td>송파구 위례성대로 114</td><td><a href="tel:050713843324">0507-1384-3324</a></td></tr>
+                <tr><td>아프로바이크</td><td>송파구 동남로6길 3-10</td><td><a href="tel:025655689">02-565-5689</a></td></tr>
+                <tr><td>RMP스포츠</td><td>영등포구 선유로54길 5-4</td><td><a href="tel:0226710994">02-2671-0994</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="wiawis-region-panel wwr-p1">
+              <table class="wiawis-dealer-table">
+                <tbody>
+                <tr><td>돼지바이크</td><td>인천 서구 청라에메랄드로41번길 30</td><td><a href="tel:0322433747">032-243-3747</a></td></tr>
+                <tr><td>바이크브로스</td><td>인천 연수구 컨벤시아대로 55</td><td><a href="tel:01030165949">010-3016-5949</a></td></tr>
+                <tr><td>싸이클로직</td><td>인천 부평구 경인로 1047</td><td><a href="tel:0325192975">032-519-2975</a></td></tr>
+                <tr><td>바이크캠프</td><td>고양시 덕양구 행주로 71</td><td><a href="tel:0319704793">031-970-4793</a></td></tr>
+                <tr><td>얼바인의정부</td><td>의정부시 장곡로 442</td><td><a href="tel:0318484284">031-848-4284</a></td></tr>
+                <tr><td>마이로드</td><td>수원시 권선구 구운로63번길 19</td><td><a href="tel:0312962377">031-296-2377</a></td></tr>
+                <tr><td>바이크스페이스</td><td>수원시 장안구 월드컵로 453</td><td><a href="tel:0318927457">031-892-7457</a></td></tr>
+                <tr><td>디파인 워크샵</td><td>수원시 영통구 덕영대로1556번길 16</td><td><a href="tel:050713623463">0507-1362-3463</a></td></tr>
+                <tr><td>김포 BC자전거</td><td>김포시 고촌읍 아라육로58번길 97</td><td><a href="tel:01046886954">010-4688-6954</a></td></tr>
+                <tr><td>소보루자전거(이휘윤업사)</td><td>성남시 수정구 위례광장로 36</td><td><a href="tel:01051387896">010-5138-7896</a></td></tr>
+                <tr><td>자전거타고</td><td>시흥시 서울대학로 59-47</td><td><a href="tel:01030536811">010-3053-6811</a></td></tr>
+                <tr><td>심즈바이크</td><td>안산시 단원구 광덕4로 112</td><td><a href="tel:050714367848">0507-1436-7848</a></td></tr>
+                <tr><td>지구한바퀴</td><td>성남시 분당구 하오개로 362</td><td><a href="tel:0317180323">031-718-0323</a></td></tr>
+                <tr><td>동탄바이시클</td><td>화성시 지산2길 16-9</td><td><a href="tel:050713719929">0507-1371-9929</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="wiawis-region-panel wwr-p2">
+              <table class="wiawis-dealer-table">
+                <tbody>
+                <tr><td>바이크월드</td><td>춘천시 후석로 49</td><td><a href="tel:0332417227">033-241-7227</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="wiawis-region-panel wwr-p3">
+              <table class="wiawis-dealer-table">
+                <tbody>
+                <tr><td>바이크피트</td><td>충주시 형설로 99-1</td><td><a href="tel:050713871335">0507-1387-1335</a></td></tr>
+                <tr><td>리버바이크</td><td>청주시 흥덕구 옥산면 오송가락로 1056</td><td><a href="tel:01097971231">010-9797-1231</a></td></tr>
+                <tr><td>씨엔제이</td><td>청주시 청원구 무심동로 530-1</td><td><a href="tel:0432364743">043-236-4743</a></td></tr>
+                <tr><td>싸이클러리</td><td>대전 중구 유천로 75</td><td><a href="tel:050714131525">0507-1413-1525</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="wiawis-region-panel wwr-p4">
+              <table class="wiawis-dealer-table">
+                <tbody>
+                <tr><td>팍스엠티비</td><td>김천시 부거리길 55</td><td><a href="tel:050714813804">0507-1481-3804</a></td></tr>
+                <tr><td>블랙바이크</td><td>구미시 송선로 464</td><td><a href="tel:0544551009">054-455-1009</a></td></tr>
+                <tr><td>겁쟁이페달</td><td>대구 수성구 달구벌대로627길 16</td><td><a href="tel:01041347685">010-4134-7685</a></td></tr>
+                <tr><td>바이크박스</td><td>대구 달서구 조암남로 14안길 52</td><td><a href="tel:01042215685">010-4221-5685</a></td></tr>
+                <tr><td>선데이모닝</td><td>대구 달서구 화암로 327</td><td><a href="tel:0536421980">053-642-1980</a></td></tr>
+                <tr><td>고라운드</td><td>대구 북구 성북로 63-1</td><td><a href="tel:0533590230">053-359-0230</a></td></tr>
+                <tr><td>바이크아레나</td><td>대구 달성군 유가읍 테크노상업로 120</td><td><a href="tel:0536178088">053-617-8088</a></td></tr>
+                <tr><td>오투 자전거방</td><td>대구 달서구 상화북로 75-1</td><td><a href="tel:0536360541">053-636-0541</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="wiawis-region-panel wwr-p5">
+              <table class="wiawis-dealer-table">
+                <tbody>
+                <tr><td>HM바이크</td><td>양산시 물금읍 물금역2길 19</td><td><a href="tel:01052251689">010-5225-1689</a></td></tr>
+                <tr><td>통영바이크존</td><td>통영시 도남로 98</td><td><a href="tel:0556487366">055-648-7366</a></td></tr>
+                <tr><td>오럼바이크</td><td>울산 중구 염포로 60</td><td><a href="tel:0522222358">052-222-2358</a></td></tr>
+                <tr><td>스피드엠티비</td><td>부산 남구 이기대공원로 16</td><td><a href="tel:0516230972">051-623-0972</a></td></tr>
+                <tr><td>엠티비랜드</td><td>부산 동래구 석사로 39</td><td><a href="tel:0515011133">051-501-1133</a></td></tr>
+                <tr><td>엠티비월드</td><td>부산 사상구 낙동대로 1222</td><td><a href="tel:0513035110">051-303-5110</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="wiawis-region-panel wwr-p6">
+              <table class="wiawis-dealer-table">
+                <tbody>
+                <tr><td>달려라자전거</td><td>익산시 하나로 441</td><td><a href="tel:050713771343">0507-1377-1343</a></td></tr>
+                <tr><td>랩360</td><td>광주 북구 양산택지로 140</td><td><a href="tel:0625722909">062-572-2909</a></td></tr>
+                <tr><td>더바이시클</td><td>순천시 율산길 11</td><td><a href="tel:0617424626">061-742-4626</a></td></tr>
+                <tr><td>뉴바이크</td><td>여수시 문수로 22</td><td><a href="tel:0616510032">061-651-0032</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    `
+  },
+
+
+
+
+  /* ==========================================
    * WIAWIS CUSTOM COLOR WEEKS (커스텀 컬러 · 신규 주문 & 재도장)
    *   부제: MY FIRST WIAWIS, MY NEXT STYLE
    * 사용: <div id="promo-custom"></div>
@@ -72,7 +250,7 @@ const WIAWIS_PROMOS = {
         <!-- ===== content ===== -->
         <div class="wiawis-promo-content">
           <span class="wiawis-promo-title">WIAWIS CUSTOM COLOR WEEKS</span>
-          <span class="wiawis-promo-desc">MY FIRST WIAWIS, MY NEXT STYLE<br><span class="text-red"><b>커스텀 컬러 최대 130만원 혜택</b></span></span>
+          <span class="wiawis-promo-desc">MY FIRST WIAWIS, MY NEXT STYLE<br><span class="text-red"><b>커스텀 컬러 최대 130만원 혜택</b></span><br><b>로드 · MTB · 그래블 위아위스 전 모델 대상</b></span>
           <span class="wiawis-promo-period">기간: ~ 12월 27일</span>
 
           <span class="wiawis-promo-desc">처음부터 나답게, 다시 한번 새롭게!<br>새로 만나는 WIAWIS는 내가 선택한 컬러로, 함께 달려온 WIAWIS는 새로운 스타일로!<br></span>
@@ -946,16 +1124,16 @@ const WIAWIS_CATEGORIES = {
 
   /* ------ SUPER AERO FESTA ------ */
   "superaero": {
-    title: "SUPER AERO FESTA",
-    sub: "에어로 로드의 정점, 와스(WAWS) 2 시리즈. 지금 단 한 번의 조건.",
-    promos: ["superaero"]
+    title: "SUPER AERO FESTA × CUSTOM COLOR WEEKS",
+    sub: "와스(WAWS) 2 최대 25% 할인, 커스텀 컬러는 위아위스 전 모델 적용",
+    promos: ["superaero", "custom"]
   },
 
     /* ------ WIAWIS CUSTOM COLOR WEEKS (커스텀 컬러) ------ */
   "custom": {
     title: "WIAWIS CUSTOM COLOR WEEKS",
     sub: "커스텀 컬러 최대 130만원 혜택",
-    promos: ["custom"]
+    promos: []
   },
   
   /* ------ WIAWIS SUPER PRIME DEAL (SRAM RIVAL D1) ------ */
@@ -964,6 +1142,14 @@ const WIAWIS_CATEGORIES = {
     sub: "로드부터 MTB까지, 위아위스가 엄선한 특별 조건",
     promos: ["xx1", "summer-mtb"]
   },
+
+  /* ------ WINTER BIKE CHECK ------ */
+  "winter": {
+    title: "WINTER BIKE CHECK",
+    sub: "겨울 정비, 위아위스가 15만원 지원합니다",
+    promos: ["winter"]
+  },
+
 
 
 
@@ -1599,6 +1785,41 @@ const WIAWIS_PROMO_STYLES = `
   .wiawis-dealer-table td:last-child {
     padding-top: 2px;
   }
+}
+
+/* 대리점 지역 탭 (WINTER BIKE CHECK) */
+.wiawis-region-tabs { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+.wiawis-region-tabs > input { position: absolute; opacity: 0; pointer-events: none; }
+.wiawis-region-tabs > label {
+  padding: 6px 12px; border: 1px solid #d4d4d4; border-radius: 999px;
+  font-size: 13px; font-weight: 600; color: #404040; background: #fff; cursor: pointer; line-height: 1.3;
+}
+.wiawis-region-tabs > input:checked + label { background: #0a0a0a; border-color: #0a0a0a; color: #fff; }
+.wiawis-region-panel { display: none; width: 100%; margin-top: 4px; border-top: 2px solid #0a0a0a; }
+.wiawis-region-tabs > #wwr-0:checked ~ .wwr-p0 { display: block; }
+.wiawis-region-tabs > #wwr-1:checked ~ .wwr-p1 { display: block; }
+.wiawis-region-tabs > #wwr-2:checked ~ .wwr-p2 { display: block; }
+.wiawis-region-tabs > #wwr-3:checked ~ .wwr-p3 { display: block; }
+.wiawis-region-tabs > #wwr-4:checked ~ .wwr-p4 { display: block; }
+.wiawis-region-tabs > #wwr-5:checked ~ .wwr-p5 { display: block; }
+.wiawis-region-tabs > #wwr-6:checked ~ .wwr-p6 { display: block; }
+
+.wiawis-region-panel .wiawis-dealer-table td { padding: 7px 10px; font-size: 13px; line-height: 1.35; vertical-align: middle; }
+.wiawis-region-panel .wiawis-dealer-table a { color: inherit; text-decoration: none; }
+@media (max-width: 600px) {
+  .wiawis-region-tabs > label { padding: 5px 10px; font-size: 12px; }
+  .wiawis-region-panel .wiawis-dealer-table tr {
+    display: grid !important; grid-template-columns: 1fr auto; column-gap: 10px; align-items: center;
+    padding: 7px 4px !important; border: 0 !important; border-top: 1px solid #eeeeee !important;
+  }
+  .wiawis-region-panel .wiawis-dealer-table td {
+    display: block !important; width: auto !important; padding: 0 !important; border: 0 !important;
+    font-size: 12.5px; line-height: 1.35;
+  }
+  .wiawis-region-panel .wiawis-dealer-table td:first-child { grid-column: 1; grid-row: 1; }
+  .wiawis-region-panel .wiawis-dealer-table td:nth-child(2) { grid-column: 1; grid-row: 2; font-size: 11px; color: #8a8a8a; word-break: keep-all; }
+  .wiawis-region-panel .wiawis-dealer-table td:last-child { grid-column: 2; grid-row: 1 / span 2; white-space: nowrap; text-align: right; }
+  .wiawis-region-panel .wiawis-dealer-table a { color: #2E75B6; }
 }
 </style>
 `;
