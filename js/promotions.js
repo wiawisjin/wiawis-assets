@@ -163,7 +163,7 @@ const WIAWIS_PROMOS = {
             <div class="wiawis-region-panel wwr-p2">
               <table class="wiawis-dealer-table">
                 <tbody>
-                <tr><td>바이크월드</td><td>춘천시 후석로 49</td><td><a href="tel:0332417227">033-241-7227</a></td></tr>
+                <tr><td>바이크월드</td><td>춘천시 후석로 49</td><td><a href="tel:01050337228">010-5033-7228</a></td></tr>
                 </tbody>
               </table>
             </div>
@@ -171,7 +171,7 @@ const WIAWIS_PROMOS = {
               <table class="wiawis-dealer-table">
                 <tbody>
                 <tr><td>바이크피트</td><td>충주시 형설로 99-1</td><td><a href="tel:050713871335">0507-1387-1335</a></td></tr>
-                <tr><td>리버바이크</td><td>청주시 흥덕구 옥산면 오송가락로 1056</td><td><a href="tel:01097971231">010-9797-1231</a></td></tr>
+                <tr><td>리버바이크</td><td>청주시 흥덕구 옥산면 오송가락로 1056</td><td><a href="tel:050714371283">0507-1437-1283</a></td></tr>
                 <tr><td>씨엔제이</td><td>청주시 청원구 무심동로 530-1</td><td><a href="tel:0432364743">043-236-4743</a></td></tr>
                 <tr><td>싸이클러리</td><td>대전 중구 유천로 75</td><td><a href="tel:050714131525">0507-1413-1525</a></td></tr>
                 </tbody>
