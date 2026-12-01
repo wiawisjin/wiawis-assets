@@ -587,9 +587,9 @@ const WIAWIS_PROMOS = {
    * 사용: <div id="promo-summer-mtb"></div>
    * ========================================== */
   "summer-mtb": {
-    startDate: "2025-12-31",  // 미공개 상태
-    endDate: "2026-10-31",
-    category: "summer",
+    startDate: "2025-12-31",
+    endDate: "2026-12-31",
+    category: "xx1",
     html: `
       <div class="wiawis-promo-item">
         <div class="wiawis-promo-image">
@@ -601,8 +601,8 @@ const WIAWIS_PROMOS = {
         </div>
         <div class="wiawis-promo-content">
           <span class="wiawis-promo-title">27.5인치 MTB 라인업 특별 할인</span>
-          <span class="wiawis-promo-desc">여름 시즌 한정, 짜릿한 오프로드 모험을 위한 특별 할인!</span>
-          <span class="wiawis-promo-period">기간: 6월 1일 ~ 10월 31일</span>
+          <span class="wiawis-promo-desc">가볍고 민첩한 27.5인치 카본 MTB, 지금 가장 좋은 조건으로</span>
+          <span class="wiawis-promo-period">기간: ~ 12월 31일</span>
 
           <span class="wiawis-promo-section">대상 모델</span>
           <ul class="wiawis-promo-list">
@@ -961,8 +961,8 @@ const WIAWIS_CATEGORIES = {
   /* ------ WIAWIS SUPER PRIME DEAL (SRAM RIVAL D1) ------ */
   "xx1": {
     title: "WIAWIS SUPER PRIME DEAL",
-    sub: "더 강력해진 혜택, 최대 33% 할인",
-    promos: ["xx1"]
+    sub: "로드부터 MTB까지, 위아위스가 엄선한 특별 조건",
+    promos: ["xx1", "summer-mtb"]
   },
 
 
@@ -978,7 +978,7 @@ const WIAWIS_CATEGORIES = {
   "summer": {
     title: "SUMMER PERFORMANCE FESTA",
     sub: "여름, 최고의 퍼포먼스를 경험하라!",
-    promos: ["summer-check", "summer-mtb", "summer-road", "challenge"]
+    promos: ["summer-check", "summer-road", "challenge"]
   },
 
  
@@ -1677,7 +1677,7 @@ function renderPromoPage() {
 
     if (activePromos.length > 0) {
       html += `
-        <details class="wiawis-promo-category" open>
+        <details class="wiawis-promo-category" id="cat-${catKey}" open>
           <summary>
             <div>
               <span class="wiawis-promo-category-title">${cat.title}</span>
@@ -1749,7 +1749,28 @@ function renderPromos() {
 
   renderPromoPage();
   renderIndividualPromos();
+  wiawisScrollToHash();
 }
+
+
+/* ============================================
+ * 책갈피 이동 (팝업·배너 링크용)
+ * - 프로모션 페이지 주소 뒤에 #cat-카테고리키 를 붙이면 해당 칸으로 이동
+ *   예) .../promotion#cat-winter , .../promotion#cat-xx1
+ * - 접혀 있으면 펼친 뒤 이동
+ * ============================================ */
+function wiawisScrollToHash() {
+  var id = decodeURIComponent((location.hash || '').replace('#', ''));
+  if (!id) return;
+  var target = document.getElementById(id);
+  if (!target) return;
+  if (target.tagName === 'DETAILS') target.open = true;
+  setTimeout(function () {
+    var top = target.getBoundingClientRect().top + window.pageYOffset - 100; // 상단 고정 메뉴 높이만큼 여유
+    window.scrollTo({ top: top, behavior: 'smooth' });
+  }, 300);
+}
+window.addEventListener('hashchange', wiawisScrollToHash);
 
 
 /* ============================================
