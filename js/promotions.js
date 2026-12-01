@@ -1993,9 +1993,27 @@ function wiawisScrollToHash(tries) {
   }
   if (target.tagName === 'DETAILS') target.open = true;
   setTimeout(function () {
-    var top = target.getBoundingClientRect().top + window.pageYOffset - 100; // 상단 고정 메뉴 높이만큼 여유
-    window.scrollTo({ top: top, behavior: 'smooth' });
+    var offset = 100; // 상단 고정 메뉴 높이만큼 여유
+    // 모바일에서는 화면(html)이 아니라 body 등 안쪽 영역이 스크롤되는 경우가 있어,
+    // 실제로 스크롤되는 영역을 찾아서 그 영역을 움직임
+    var sc = wiawisFindScroller(target);
+    if (sc) {
+      var top = target.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - offset;
+      sc.scrollTo({ top: top, behavior: 'smooth' });
+    } else {
+      window.scrollTo({ top: target.getBoundingClientRect().top + window.pageYOffset - offset, behavior: 'smooth' });
+    }
   }, 300);
+}
+
+function wiawisFindScroller(el) {
+  var n = el.parentElement;
+  while (n && n !== document.documentElement) {
+    var oy = window.getComputedStyle(n).overflowY;
+    if ((oy === 'auto' || oy === 'scroll') && n.scrollHeight > n.clientHeight + 1) return n;
+    n = n.parentElement;
+  }
+  return null;
 }
 window.addEventListener('hashchange', function () { wiawisScrollToHash(0); });
 
