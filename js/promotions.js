@@ -1970,7 +1970,7 @@ function renderPromos() {
 
   renderPromoPage();
   renderIndividualPromos();
-  wiawisScrollToHash();
+  wiawisScrollToHash(0);
 }
 
 
@@ -1980,18 +1980,24 @@ function renderPromos() {
  *   예) .../promotion#cat-winter , .../promotion#cat-xx1
  * - 접혀 있으면 펼친 뒤 이동
  * ============================================ */
-function wiawisScrollToHash() {
-  var id = decodeURIComponent((location.hash || '').replace('#', ''));
+function wiawisScrollToHash(tries) {
+  // "#cat-winter#" 처럼 뒤에 # 이 더 붙어도 첫 번째 이름만 사용
+  var id = decodeURIComponent((location.hash || '').replace(/^#+/, '').split('#')[0].split('?')[0]).trim();
   if (!id) return;
   var target = document.getElementById(id);
-  if (!target) return;
+  if (!target) {
+    // 페이지가 늦게 그려지는 경우 잠시 후 다시 시도 (최대 약 5초)
+    tries = (typeof tries === 'number') ? tries : 0;
+    if (tries < 20) setTimeout(function () { wiawisScrollToHash(tries + 1); }, 250);
+    return;
+  }
   if (target.tagName === 'DETAILS') target.open = true;
   setTimeout(function () {
     var top = target.getBoundingClientRect().top + window.pageYOffset - 100; // 상단 고정 메뉴 높이만큼 여유
     window.scrollTo({ top: top, behavior: 'smooth' });
   }, 300);
 }
-window.addEventListener('hashchange', wiawisScrollToHash);
+window.addEventListener('hashchange', function () { wiawisScrollToHash(0); });
 
 
 /* ============================================
